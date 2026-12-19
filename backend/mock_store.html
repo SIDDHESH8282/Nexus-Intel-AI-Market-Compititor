@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Smartphone Competitor Market - E-Commerce Sandbox</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; margin: 0; padding: 20px; color: #1e293b; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; max-width: 1300px; margin: 0 auto; }
+        .product-card { background: white; border-radius: 12px; border: 1px solid #e2e8f0; padding: 18px; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
+        .brand-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 8px; }
+        .brand-Apple { background: #f1f5f9; color: #334155; }
+        .brand-Samsung { background: #eff6ff; color: #1d4ed8; }
+        .brand-Google { background: #f0fdf4; color: #15803d; }
+        .brand-Xiaomi { background: #fff7ed; color: #c2410c; }
+        .brand-OnePlus { background: #fef2f2; color: #b91c1c; }
+        .product-title { font-size: 16px; font-weight: 600; margin: 8px 0; color: #0f172a; min-height: 44px; }
+        .price-container { margin: 12px 0; display: flex; align-items: baseline; gap: 8px; }
+        .current-price { font-size: 22px; font-weight: 700; color: #0f172a; }
+        .original-price { font-size: 14px; text-decoration: line-through; color: #94a3b8; }
+        .discount-badge { background: #fee2e2; color: #dc2626; padding: 2px 6px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .rating-box { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #475569; margin-bottom: 8px; }
+        .star-score { font-weight: bold; color: #d97706; }
+        .review-count { color: #64748b; font-size: 13px; }
+        .sentiment-badge { font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px; }
+        .sentiment-positive { background: #ecfdf5; color: #047857; }
+        .sentiment-neutral { background: #f8fafc; color: #475569; }
+        .sentiment-negative { background: #fef2f2; color: #b91c1c; }
+        .market-age { font-size: 12px; color: #94a3b8; margin-top: 10px; border-top: 1px solid #f1f5f9; padding-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Global Smartphone Competitor Intelligence Sandbox</h1>
+        <p>Live Aggregated Marketplace Feed (Playwright Target)</p>
+    </div>
+
+    <div class="product-grid" id="product-container">
+        <!-- 1. Apple iPhone 16 Pro Max -->
+        <div class="product-card" data-brand="Apple" data-days="45">
+            <span class="brand-badge brand-Apple">Apple</span>
+            <div class="product-title">Apple iPhone 16 Pro Max 256GB - Desert Titanium</div>
+            <div class="price-container">
+                <span class="current-price">$1,199.00</span>
+                <span class="original-price">$1,199.00</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.8</span> ★
+                <span class="review-count">(4,820 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 94% Positive (High Satisfaction)</div>
+            <div class="market-age" data-days="45">Market Age: 45 days on market</div>
+        </div>
+
+        <!-- 2. Apple iPhone 16 -->
+        <div class="product-card" data-brand="Apple" data-days="45">
+            <span class="brand-badge brand-Apple">Apple</span>
+            <div class="product-title">Apple iPhone 16 128GB - Ultramarine</div>
+            <div class="price-container">
+                <span class="current-price">$799.00</span>
+                <span class="original-price">$799.00</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.6</span> ★
+                <span class="review-count">(2,910 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 88% Positive (Stable Demand)</div>
+            <div class="market-age" data-days="45">Market Age: 45 days on market</div>
+        </div>
+
+        <!-- 3. Apple iPhone 15 Pro -->
+        <div class="product-card" data-brand="Apple" data-days="410">
+            <span class="brand-badge brand-Apple">Apple</span>
+            <div class="product-title">Apple iPhone 15 Pro 128GB - Natural Titanium</div>
+            <div class="price-container">
+                <span class="current-price">$899.00</span>
+                <span class="original-price">$999.00</span>
+                <span class="discount-badge">-10%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.7</span> ★
+                <span class="review-count">(12,450 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 89% Positive (Clearance Phase)</div>
+            <div class="market-age" data-days="410">Market Age: 410 days on market</div>
+        </div>
+
+        <!-- 4. Samsung Galaxy S24 Ultra -->
+        <div class="product-card" data-brand="Samsung" data-days="260">
+            <span class="brand-badge brand-Samsung">Samsung</span>
+            <div class="product-title">Samsung Galaxy S24 Ultra 256GB - Titanium Gray AI</div>
+            <div class="price-container">
+                <span class="current-price">$1,099.99</span>
+                <span class="original-price">$1,299.99</span>
+                <span class="discount-badge">-15%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.6</span> ★
+                <span class="review-count">(8,320 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 86% Positive (AI Features Praised)</div>
+            <div class="market-age" data-days="260">Market Age: 260 days on market</div>
+        </div>
+
+        <!-- 5. Samsung Galaxy S24+ -->
+        <div class="product-card" data-brand="Samsung" data-days="260">
+            <span class="brand-badge brand-Samsung">Samsung</span>
+            <div class="product-title">Samsung Galaxy S24+ 256GB - Onyx Black</div>
+            <div class="price-container">
+                <span class="current-price">$799.99</span>
+                <span class="original-price">$999.99</span>
+                <span class="discount-badge">-20%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.4</span> ★
+                <span class="review-count">(4,190 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 82% Positive (Aggressive Pricing)</div>
+            <div class="market-age" data-days="260">Market Age: 260 days on market</div>
+        </div>
+
+        <!-- 6. Samsung Galaxy Z Fold 6 -->
+        <div class="product-card" data-brand="Samsung" data-days="110">
+            <span class="brand-badge brand-Samsung">Samsung</span>
+            <div class="product-title">Samsung Galaxy Z Fold 6 512GB - Silver Shadow</div>
+            <div class="price-container">
+                <span class="current-price">$1,699.99</span>
+                <span class="original-price">$1,899.99</span>
+                <span class="discount-badge">-11%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.3</span> ★
+                <span class="review-count">(1,680 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-neutral">Customer Sentiment: 74% Positive (High Price Criticism)</div>
+            <div class="market-age" data-days="110">Market Age: 110 days on market</div>
+        </div>
+
+        <!-- 7. Google Pixel 9 Pro XL -->
+        <div class="product-card" data-brand="Google" data-days="75">
+            <span class="brand-badge brand-Google">Google</span>
+            <div class="product-title">Google Pixel 9 Pro XL 128GB - Porcelain (Gemini AI)</div>
+            <div class="price-container">
+                <span class="current-price">$1,049.00</span>
+                <span class="original-price">$1,099.00</span>
+                <span class="discount-badge">-5%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.7</span> ★
+                <span class="review-count">(3,100 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 91% Positive (Top Camera Reviews)</div>
+            <div class="market-age" data-days="75">Market Age: 75 days on market</div>
+        </div>
+
+        <!-- 8. Google Pixel 9 -->
+        <div class="product-card" data-brand="Google" data-days="75">
+            <span class="brand-badge brand-Google">Google</span>
+            <div class="product-title">Google Pixel 9 128GB - Wintergreen</div>
+            <div class="price-container">
+                <span class="current-price">$749.00</span>
+                <span class="original-price">$799.00</span>
+                <span class="discount-badge">-6%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.5</span> ★
+                <span class="review-count">(2,140 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 85% Positive (Strong Value)</div>
+            <div class="market-age" data-days="75">Market Age: 75 days on market</div>
+        </div>
+
+        <!-- 9. Google Pixel 8a -->
+        <div class="product-card" data-brand="Google" data-days="160">
+            <span class="brand-badge brand-Google">Google</span>
+            <div class="product-title">Google Pixel 8a 128GB - Bay Blue</div>
+            <div class="price-container">
+                <span class="current-price">$449.00</span>
+                <span class="original-price">$499.00</span>
+                <span class="discount-badge">-10%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.5</span> ★
+                <span class="review-count">(5,670 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 87% Positive (Midrange Leader)</div>
+            <div class="market-age" data-days="160">Market Age: 160 days on market</div>
+        </div>
+
+        <!-- 10. OnePlus 12 -->
+        <div class="product-card" data-brand="OnePlus" data-days="270">
+            <span class="brand-badge brand-OnePlus">OnePlus</span>
+            <div class="product-title">OnePlus 12 5G 512GB - Emerald Green (Snapdragon 8 Gen 3)</div>
+            <div class="price-container">
+                <span class="current-price">$699.99</span>
+                <span class="original-price">$899.99</span>
+                <span class="discount-badge">-22%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.6</span> ★
+                <span class="review-count">(4,890 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 92% Positive (Battery King)</div>
+            <div class="market-age" data-days="270">Market Age: 270 days on market</div>
+        </div>
+
+        <!-- 11. OnePlus 12R -->
+        <div class="product-card" data-brand="OnePlus" data-days="240">
+            <span class="brand-badge brand-OnePlus">OnePlus</span>
+            <div class="product-title">OnePlus 12R 5G 128GB - Cool Blue</div>
+            <div class="price-container">
+                <span class="current-price">$449.99</span>
+                <span class="original-price">$499.99</span>
+                <span class="discount-badge">-10%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.4</span> ★
+                <span class="review-count">(3,410 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 83% Positive (Performance Value)</div>
+            <div class="market-age" data-days="240">Market Age: 240 days on market</div>
+        </div>
+
+        <!-- 12. OnePlus Open Foldable -->
+        <div class="product-card" data-brand="OnePlus" data-days="360">
+            <span class="brand-badge brand-OnePlus">OnePlus</span>
+            <div class="product-title">OnePlus Open Foldable 512GB - Voyager Black</div>
+            <div class="price-container">
+                <span class="current-price">$1,399.99</span>
+                <span class="original-price">$1,699.99</span>
+                <span class="discount-badge">-18%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.5</span> ★
+                <span class="review-count">(1,950 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 88% Positive (Best Foldable Crease)</div>
+            <div class="market-age" data-days="360">Market Age: 360 days on market</div>
+        </div>
+
+        <!-- 13. Xiaomi 14 Ultra -->
+        <div class="product-card" data-brand="Xiaomi" data-days="220">
+            <span class="brand-badge brand-Xiaomi">Xiaomi</span>
+            <div class="product-title">Xiaomi 14 Ultra Leica Quad-Camera 512GB - Black</div>
+            <div class="price-container">
+                <span class="current-price">$1,199.00</span>
+                <span class="original-price">$1,399.00</span>
+                <span class="discount-badge">-14%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.5</span> ★
+                <span class="review-count">(2,800 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 89% Positive (Photography Benchmark)</div>
+            <div class="market-age" data-days="220">Market Age: 220 days on market</div>
+        </div>
+
+        <!-- 14. Xiaomi 14 -->
+        <div class="product-card" data-brand="Xiaomi" data-days="220">
+            <span class="brand-badge brand-Xiaomi">Xiaomi</span>
+            <div class="product-title">Xiaomi 14 5G Compact Flagship 256GB - Jade Green</div>
+            <div class="price-container">
+                <span class="current-price">$699.00</span>
+                <span class="original-price">$799.00</span>
+                <span class="discount-badge">-13%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.3</span> ★
+                <span class="review-count">(3,120 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-neutral">Customer Sentiment: 79% Positive (Good Size, Battery Avg)</div>
+            <div class="market-age" data-days="220">Market Age: 220 days on market</div>
+        </div>
+
+        <!-- 15. Xiaomi Redmi Note 13 Pro+ -->
+        <div class="product-card" data-brand="Xiaomi" data-days="300">
+            <span class="brand-badge brand-Xiaomi">Xiaomi</span>
+            <div class="product-title">Xiaomi Redmi Note 13 Pro+ 5G 256GB - Midnight Black</div>
+            <div class="price-container">
+                <span class="current-price">$349.00</span>
+                <span class="original-price">$419.00</span>
+                <span class="discount-badge">-17%</span>
+            </div>
+            <div class="rating-box">
+                <span class="star-score">4.4</span> ★
+                <span class="review-count">(7,650 reviews)</span>
+            </div>
+            <div class="sentiment-badge sentiment-positive">Customer Sentiment: 84% Positive (High Volume Budget King)</div>
+            <div class="market-age" data-days="300">Market Age: 300 days on market</div>
+        </div>
+    </div>
+</body>
+</html>
