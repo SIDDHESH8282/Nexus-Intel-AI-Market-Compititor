@@ -9,6 +9,7 @@
 ## Table of Contents
 
 - [Key Capabilities](#key-capabilities)
+- [How AI & Machine Learning Power NEXUS-INTEL](#how-ai--machine-learning-power-nexus-intel)
 - [System Architecture & ML Pipeline](#system-architecture--ml-pipeline)
 - [Segment-Wise Visual Walkthrough](#segment-wise-visual-walkthrough)
   - [1. Global Header & Executive KPI Cards](#1-global-header--executive-kpi-cards)
@@ -27,6 +28,7 @@
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [Verification & Testing](#verification--testing)
+- [AI Roadmap & Planned Enhancements](#ai-roadmap--planned-enhancements)
 - [Known Limitations & Notes](#known-limitations--notes)
 
 ---
@@ -38,6 +40,42 @@
 - **Predictive Price-Drop Forecasting (`backend/train_model.py`, `backend/inference.py`)**: Trained **LightGBM** regressor (`R² = 0.9064`, `RMSE = 0.0402`, `MAE = 0.0321`) that predicts each device's probability of a near-term price drop, assigns a risk tier (`High`, `Moderate`, or `Stable`), estimates dollar/percentage drop magnitude, computes a projected target price, and attaches a tactical marketing positioning recommendation.
 - **Async REST API (`backend/main.py`)**: **FastAPI** backend with CORS enabled, health diagnostics, aggregated market overview KPIs, ML inference endpoint, pivoted monthly price trends, and a non-blocking `POST /api/trigger-scrape` background crawler trigger.
 - **Interactive BI Frontend (`frontend/`)**: Dark-mode executive dashboard built with **React 19**, **Vite 8**, **Tailwind CSS 4**, **Recharts 3**, and **Lucide React** featuring sortable columns, multi-filter controls, chart view switching, toast notifications, and one-click live scrape refresh.
+
+---
+
+## How AI & Machine Learning Power NEXUS-INTEL
+
+Rather than functioning as a static scraping dashboard, **NEXUS-INTEL** uses a **three-stage applied AI / machine learning pipeline** to turn raw competitor product listings into predictive pricing signals and actionable marketing recommendations:
+
+### 1. Predictive Price-Drop ML Model (`backend/train_model.py`, `backend/inference.py`)
+- **Algorithm:** Supervised **Gradient Boosted Decision Tree** regressor using **LightGBM** (`LGBMRegressor`, `boosting_type='gbdt'`, `objective='regression'`, `metric='rmse'`).
+- **Why LightGBM?** Handles mixed **numerical + native categorical** features (`brand` as a pandas `category`), captures **non-linear feature interactions** (e.g., aging device + softening sentiment + low existing discount), trains fast on tabular market data, and delivers low-latency CPU inference without requiring a GPU.
+- **Training Configuration:** 3,500 12-month market observations (`80/20` train/test split, `learning_rate=0.05`, `num_leaves=31`, `n_estimators=250`, early stopping after `30` non-improving rounds, `random_state=42`).
+- **Target Variable:** Continuous probability (`0.0–1.0`) that a competitor smartphone will receive a **price drop within the next 14–30 days**.
+- **Top Learned Drivers (by Split Count):** Product lifecycle age (`days_on_market`: `698` splits) and buyer sentiment (`sentiment_score`: `636` splits) account for the strongest predictive signals, followed by current discount saturation (`discount_pct`: `306`), market maturity (`review_count`: `297`), brand depreciation profile (`brand`: `211`), price level (`price`: `183`), and star rating (`rating`: `129`).
+- **Real-Time Serving:** The trained pipeline (`price_drop_model.pkl`) is loaded lazily into memory via `joblib` and cached across FastAPI requests so `GET /api/forecast` scores all live devices on demand.
+
+### 2. Automated Signal & Sentiment Feature Engineering (`backend/scraper.py`)
+- **Structured + Text Signal Extraction:** The Playwright + BeautifulSoup4 ingestion pipeline converts raw HTML product cards into clean ML-ready feature vectors (`current_price`, `discount_pct`, `rating`, `review_count`, `days_on_market`, `brand`, and `sentiment_score`).
+- **Sentiment Scoring (Current Implementation):** Extracts explicit percentage sentiment badges when available (e.g., `94%` → `0.94`), with a deterministic **keyword-rule fallback** (`positive` / `praised` / `king` → `0.88`, `negative` / `criticism` → `0.65`, neutral default → `0.75`). This score feeds directly into LightGBM as the **#2 most important feature** (`636` splits).
+
+### 3. Prescriptive Decision-Intelligence Layer (`backend/inference.py`)
+Once LightGBM outputs a device's drop probability (`p`), a prescriptive rules engine translates that raw ML score into executive business outputs:
+
+| Predicted Probability (`p`) | Risk Tier | Estimated Drop Formula |
+| :--- | :---: | :--- |
+| `p >= 0.70` | **High** | `est_drop_pct = round(p × 18.0, 1)` |
+| `0.45 <= p < 0.70` | **Moderate** | `est_drop_pct = round(p × 12.0, 1)` |
+| `p < 0.45` | **Stable** | `est_drop_pct = round(p × 5.0, 1)` |
+
+| Predicted Probability (`p`) | Automated Tactical Positioning Action |
+| :--- | :--- |
+| `p >= 0.75` | **High Drop Imminent:** Counter with brand trade-in promo & bundle discounts |
+| `0.55 <= p < 0.75` | **Moderate Risk:** Prepare ad-spend escalation & price-match contingency |
+| `0.35 <= p < 0.55` | **Stable Market:** Maintain margin & emphasize camera/battery USP |
+| `p < 0.35` | **High Pricing Power:** Hold MSRP pricing; highlight premium tier benefits |
+
+> **Transparency Note:** The current release uses **classical tabular ML (LightGBM)** combined with **rule-based sentiment parsing and prescriptive decision thresholds** trained on synthetic 12-month market dynamics (`train_model.py`). It does **not** currently call an external LLM or transformer model—see the [AI Roadmap](#ai-roadmap--planned-enhancements) below for planned generative AI and deep-NLP upgrades.
 
 ---
 
@@ -116,7 +154,7 @@ Market segmentation view grouping monitored smartphones into three pricing bands
 
 ### 5. Brand Sentiment & Perception Radar
 
-Multi-axis radar chart (`SentimentChart.jsx`) overlaying normalized customer star ratings against NLP/extracted buyer sentiment percentages for each manufacturer, paired with a compact per-brand summary table listing rating, total reviews, and sentiment score.
+Multi-axis radar chart (`SentimentChart.jsx`) overlaying normalized customer star ratings against extracted/keyword-scored buyer sentiment percentages for each manufacturer (the UI badge reads `NLP Ingestion` as a label for the sentiment pipeline), paired with a compact per-brand summary table listing rating, total reviews, and sentiment score.
 
 ![Brand Sentiment Radar](docs/images/06_sentiment_radar.png)
 
@@ -347,6 +385,18 @@ Open:
 
 - **Backend API checks:** Run `python backend/test_api.py` while FastAPI is active to verify all 5 endpoints (`/api/health`, `/api/market-overview`, `/api/forecast`, `/api/price-history`, `/api/trigger-scrape`).
 - **End-to-end UI checks:** Run `python backend/verify_e2e.py` with both servers active to verify header rendering, KPI cards, Recharts SVGs, table rows, tab switching, search filtering, and live console error checks via headless Chromium.
+
+---
+
+## AI Roadmap & Planned Enhancements
+
+These upgrades are **planned** (not yet implemented) to evolve the current LightGBM + rules pipeline into a multimodal generative AI system:
+
+- **Transformer-Based Aspect Sentiment Analysis:** Replace the keyword fallback in `scraper.py` with a fine-tuned NLP model (e.g., RoBERTa / DistilBERT) over raw customer reviews to extract aspect-level sentiment (battery, camera, pricing, thermals).
+- **LLM Executive Briefings & Q&A:** Add a natural-language Copilot layer over DuckDB SQL queries and `/api/forecast` outputs to auto-generate weekly competitive intelligence memos and answer ad-hoc analyst questions.
+- **SHAP Explainability in the UI:** Expose per-device SHAP feature attributions alongside each LightGBM prediction so marketers can see *why* a specific model is flagged as rising drop risk.
+- **Live Time-Series Retraining:** Transition `train_model.py` from synthetic trajectories to accumulated real-world scraped snapshots with automated drift monitoring and scheduled retraining.
+- **Anomaly Detection & Alerts:** Detect sudden flash sales, review spikes, or sentiment drops with Isolation Forest / statistical control limits and dispatch webhook alerts.
 
 ---
 
